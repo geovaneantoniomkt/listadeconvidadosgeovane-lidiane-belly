@@ -413,6 +413,28 @@ const fotoNoLugarDoUpload = (name, image) => async (client) => {
   return res.rowCount ? `foto de "${name}" ligada.` : `"${name}" já tinha outra foto; nada mudou.`;
 };
 
+// Dez/2026 — outra mesa no lugar da que estava na lista (as duas opções saem).
+// O card é o mesmo: link, categoria e contribuições ligadas a ele continuam.
+// Só troca produto disponível: presente já combinado com alguém fica como está.
+const trocarProduto = (atual, p) => async (client) => {
+  const res = await client.query(
+    `UPDATE products
+     SET name = $2::text, price = $3::numeric, suppliers = $4::text, image_url = $5::text,
+         description = NULL, creative_text = NULL, highlight = NULL, specs = '{}', updated_at = CURRENT_TIMESTAMP
+     WHERE name = $1::text AND status = 'disponivel'
+       AND NOT EXISTS (SELECT 1 FROM products WHERE name = $2::text)`,
+    [atual, p.name, p.price, JSON.stringify(p.suppliers), p.image]
+  );
+  return res.rowCount ? `"${atual}" deu lugar a "${p.name}".` : `"${atual}" não estava disponível; nada mudou.`;
+};
+
+const MESA_MADESA = {
+  name: 'Sala de Jantar Madesa Evelin Mesa Tampo de Vidro com 4 Cadeiras Rustic/Crema/Imperial',
+  price: 793.99,
+  image: '/images/produtos/sala-de-jantar-madesa-evelin.webp',
+  suppliers: [{ name: 'Mercado Livre', url: 'https://meli.la/2FU3mJW' }],
+};
+
 // Em ordem: cada carga parte do que a anterior deixou. Se uma falhar, as
 // seguintes esperam o próximo início.
 const CARGAS = [
@@ -428,6 +450,7 @@ const CARGAS = [
   ['foto_echo_show_2026_11',     fotoNoLugarDoUpload('Amazon Echo Show 11 Grafite ÚLTIMA GERAÇÃO com Alexa+', '/images/produtos/echo-show-11-grafite.webp')],
   ['produto_panela_inducao_2026_11', inserirProdutos(PANELA_INDUCAO)],
   ['obra_2026_10',               cargaObra(OBRA_OUTUBRO_2026)],
+  ['troca_mesa_2026_12',         trocarProduto('Conjunto Mesa Jantar 1,20m Off-white 4 Cadeiras Linho Bege', MESA_MADESA)],
 ];
 
 async function aplicarCargaUnica(pool) {
