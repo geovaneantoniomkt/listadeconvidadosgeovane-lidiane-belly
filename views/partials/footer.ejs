@@ -16,10 +16,10 @@
         </div>
         <p class="footer-desc">
           Um lar construído com amor, sonhos e a ajuda de pessoas incríveis como você.
-          Cada presente conta uma parte dessa história.
+          <%= secoes.lista ? 'Cada presente' : 'Cada ajuda' %> conta uma parte dessa história.
         </p>
         <br>
-        <a href="https://wa.me/<%= settings.whatsapp_number || '5511999999999' %>?text=Oi!%20Vi%20a%20lista%20de%20presentes%20de%20voc%C3%AAs%20e%20quero%20ajudar!%20🏠"
+        <a href="https://wa.me/<%= settings.whatsapp_number || '5511999999999' %>?text=<%= secoes.lista ? 'Oi!%20Vi%20a%20lista%20de%20presentes%20de%20voc%C3%AAs%20e%20quero%20ajudar!%20🏠' : 'Oi!%20Vi%20o%20site%20da%20casa%20nova%20de%20voc%C3%AAs%20e%20quero%20ajudar!%20🏠' %>"
            target="_blank" class="footer-whatsapp">
           💬 Falar no WhatsApp
         </a>
@@ -31,9 +31,9 @@
         <ul class="footer-links">
           <li><a href="/">Início</a></li>
           <li><a href="/nossa-historia">Nossa História</a></li>
-          <li><a href="/presentes">Lista de Presentes</a></li>
+          <% if (secoes.lista) { %><li><a href="/presentes">Lista de Presentes</a></li><% } %>
           <li><a href="/meta">Nossa Meta</a></li>
-          <li><a href="/sorteio">Sorteio</a></li>
+          <% if (secoes.sorteio) { %><li><a href="/sorteio">Sorteio</a></li><% } %>
         </ul>
       </div>
 
@@ -42,9 +42,9 @@
         <p class="footer-heading">Ajude como quiser</p>
         <ul class="footer-links">
           <li><a href="/contribuir">Contribuir com qualquer valor</a></li>
-          <li><a href="/presentes">Comprar um presente</a></li>
-          <li><a href="/sorteio">Participar do sorteio</a></li>
-          <li><a href="/presentes">Enviar comprovante</a></li>
+          <% if (secoes.lista) { %><li><a href="/presentes">Comprar um presente</a></li><% } %>
+          <% if (secoes.sorteio) { %><li><a href="/sorteio">Participar do sorteio</a></li><% } %>
+          <% if (secoes.lista) { %><li><a href="/presentes">Enviar comprovante</a></li><% } %>
         </ul>
       </div>
 

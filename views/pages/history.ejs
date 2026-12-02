@@ -194,12 +194,16 @@
           Agora você faz parte<br>dessa história
         </h2>
         <p class="section-subtitle" style="margin-bottom: var(--space-10);">
-          Cada presente escolhido, cada contribuição feita, cada número de sorteio comprado —
+          <% if (secoes.lista) { %>Cada presente escolhido, <% } %><%= secoes.lista ? 'cada' : 'Cada' %> contribuição feita<%= secoes.sorteio ? ', cada número de sorteio comprado' : ', cada mensagem de carinho' %> —
           tudo isso vira parte da nossa história.
           E a gente nunca vai esquecer de quem esteve aqui.
         </p>
         <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+          <% if (secoes.lista) { %>
           <a href="/presentes" class="btn btn-primary btn-lg">🎁 Explorar a lista</a>
+          <% } else { %>
+          <a href="/contribuir" class="btn btn-primary btn-lg">💝 Contribuir</a>
+          <% } %>
           <a href="/meta" class="btn btn-outline btn-lg">🎯 Ver nossa meta</a>
         </div>
       </div>

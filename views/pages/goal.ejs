@@ -199,12 +199,16 @@
       <a href="/contribuir" class="btn btn-primary btn-lg">
         💝 Contribuir agora
       </a>
+      <% if (secoes.lista) { %>
       <a href="/presentes" class="btn btn-outline btn-lg">
         🎁 Ver lista de presentes
       </a>
+      <% } %>
+      <% if (secoes.sorteio) { %>
       <a href="/sorteio" class="btn btn-accent btn-lg">
         🎰 Participar do sorteio
       </a>
+      <% } %>
     </div>
   </div>
 

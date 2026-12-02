@@ -250,6 +250,12 @@
   gap: var(--space-6);
 }
 
+/* Só um jeito de ajudar (lista e sorteio arquivados): card centralizado */
+.help-ways.help-ways-single {
+  grid-template-columns: minmax(0, 420px);
+  justify-content: center;
+}
+
 .help-way-card {
   text-align: center;
   padding: var(--space-8);

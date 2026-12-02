@@ -4,10 +4,17 @@
 <%- include('../partials/gtm-head') %>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <% if (secoes.lista) { %>
   <title>Casa Nova Geovane & Lidiane 🏠 — Lista de Presentes</title>
   <meta name="description" content="A lista de presentes de casa nova da família Geovane, Lidiane e Belly. Ajude a gente a construir nosso lar com amor!">
   <meta property="og:title" content="Casa Nova Geovane & Lidiane 🏠">
   <meta property="og:description" content="Nossa lista de presentes de casa nova. Cada presente é um pedacinho do nosso lar.">
+  <% } else { %>
+  <title>Casa Nova Geovane & Lidiane 🏠</title>
+  <meta name="description" content="A casa nova da família Geovane, Lidiane e Belly. Ajude a gente a construir nosso lar com amor!">
+  <meta property="og:title" content="Casa Nova Geovane & Lidiane 🏠">
+  <meta property="og:description" content="A nossa casa nova está chegando. Cada ajuda é um pedacinho do nosso lar.">
+  <% } %>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
   <link rel="stylesheet" href="/css/main.css">
 </head>
@@ -36,22 +43,32 @@
       <p class="hero-subtitle">
         Depois de muito sonho, planejamento e muita fé —
         finalmente chegou a hora da nossa <strong>casa nova</strong>.
-        Cada presente que você escolher vai fazer parte dessa história pra sempre. 💚
+        <%= secoes.lista ? 'Cada presente que você escolher' : 'Cada ajuda que chegar' %> vai fazer parte dessa história pra sempre. 💚
       </p>
 
       <div class="hero-ctas">
+        <% if (secoes.lista) { %>
         <a href="/presentes" class="btn btn-primary btn-lg">
           🎁 Ver lista de presentes
         </a>
+        <% } %>
         <a href="/contribuir" class="btn btn-secondary btn-lg">
           💝 Contribuir com qualquer valor
         </a>
+        <% if (secoes.sorteio) { %>
         <a href="/sorteio" class="btn btn-outline btn-lg">
           🎰 Participar do sorteio
         </a>
+        <% } %>
+        <% if (!secoes.lista) { %>
+        <a href="/meta" class="btn btn-outline btn-lg">
+          🎯 Ver nossa meta
+        </a>
+        <% } %>
       </div>
 
       <div class="hero-stats">
+        <% if (secoes.lista) { %>
         <div>
           <div class="hero-stat-value"><%= stats.total %></div>
           <div class="hero-stat-label">itens na lista</div>
@@ -60,6 +77,12 @@
           <div class="hero-stat-value"><%= stats.purchased %></div>
           <div class="hero-stat-label">já conquistados</div>
         </div>
+        <% } else { %>
+        <div>
+          <div class="hero-stat-value"><%= goal.percentMoney %>%</div>
+          <div class="hero-stat-label">da meta</div>
+        </div>
+        <% } %>
         <div>
           <div class="hero-stat-value"><%= stats.contributors %></div>
           <div class="hero-stat-label">amigos ajudando</div>
@@ -126,7 +149,7 @@
           Organiza, planeja, cozinha, decora e ainda anima a casa
           com uma energia que a ciência não consegue explicar.
           Sonha com uma geladeira nova há dois anos.
-          Tem uma lista de presentes que foi feita com o coração — e muita pesquisa. 📋✨
+          <%= secoes.lista ? 'Tem uma lista de presentes que foi feita' : 'Planeja cada cantinho da casa nova' %> com o coração — e muita pesquisa. 📋✨
         </p>
       </div>
 
@@ -542,7 +565,7 @@
 <!-- ═══════════════════════════════════════════
      PRESENTES EM DESTAQUE
      ═══════════════════════════════════════════ -->
-<% if (featured && featured.length > 0) { %>
+<% if (secoes.lista && featured && featured.length > 0) { %>
 <section class="section" style="background: var(--color-bg-warm);">
   <div class="container">
     <div class="section-header fade-in">
@@ -629,7 +652,7 @@
       </p>
     </div>
 
-    <div class="help-ways stagger-children">
+    <div class="help-ways stagger-children<%= !secoes.lista && !secoes.sorteio ? ' help-ways-single' : '' %>">
 
       <div class="help-way-card">
         <span class="help-way-icon">💳</span>
@@ -644,6 +667,7 @@
         </a>
       </div>
 
+      <% if (secoes.lista) { %>
       <div class="help-way-card">
         <span class="help-way-icon">🎁</span>
         <h3 class="help-way-title">Comprar um presente da lista</h3>
@@ -655,7 +679,9 @@
           🛍️ Ver a lista
         </a>
       </div>
+      <% } %>
 
+      <% if (secoes.sorteio) { %>
       <div class="help-way-card">
         <span class="help-way-icon">🎰</span>
         <h3 class="help-way-title">Participar do sorteio</h3>
@@ -667,6 +693,7 @@
           🍀 Quero participar!
         </a>
       </div>
+      <% } %>
 
     </div>
   </div>
@@ -685,12 +712,14 @@
         É um <em style="color: var(--color-secondary);">pedacinho</em> do nosso lar.
       </h2>
       <p class="section-subtitle" style="max-width: 640px; margin: 0 auto var(--space-10);">
-        Cada item dessa lista tem um porquê. Cada contribuição representa amor e cuidado
+        <% if (secoes.lista) { %>Cada item dessa lista tem um porquê. <% } %>Cada contribuição representa amor e cuidado
         com a nossa família. Saber que vocês fazem parte desse novo começo
         nos enche de gratidão que não cabe em palavras.
       </p>
       <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+        <% if (secoes.lista) { %>
         <a href="/presentes" class="btn btn-primary btn-lg">🎁 Ver lista de presentes</a>
+        <% } %>
         <a href="/nossa-historia" class="btn btn-outline btn-lg">📖 Nossa história</a>
       </div>
     </div>
@@ -705,9 +734,15 @@
   <a href="/contribuir" class="btn btn-secondary" style="flex: 1;">
     💝 Contribuir
   </a>
+  <% if (secoes.lista) { %>
   <a href="/presentes" class="btn btn-primary" style="flex: 1;">
     🎁 Ver lista
   </a>
+  <% } else { %>
+  <a href="/meta" class="btn btn-primary" style="flex: 1;">
+    🎯 Nossa meta
+  </a>
+  <% } %>
 </div>
 
 <script>

@@ -8,6 +8,7 @@ const session = require('express-session');
 const flash = require('connect-flash');
 const methodOverride = require('method-override');
 const path = require('path');
+const secoes = require('./src/config/secoes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -48,6 +49,7 @@ app.use((req, res, next) => {
   res.locals.flash = req.flash();
   res.locals.isAdmin = req.session?.admin || false;
   res.locals.siteUrl = process.env.SITE_URL || `http://localhost:${PORT}`;
+  res.locals.secoes = secoes;
   next();
 });
 

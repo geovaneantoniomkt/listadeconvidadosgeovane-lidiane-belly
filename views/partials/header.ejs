@@ -18,14 +18,20 @@
       <nav class="site-nav">
         <a href="/" class="nav-link <%= page === 'home' ? 'active' : '' %>">Início</a>
         <a href="/nossa-historia" class="nav-link <%= page === 'history' ? 'active' : '' %>">Nossa História</a>
+        <% if (secoes.lista) { %>
         <a href="/presentes" class="nav-link <%= page === 'gifts' ? 'active' : '' %>">Lista de Presentes</a>
+        <% } %>
         <a href="/meta" class="nav-link <%= page === 'goal' ? 'active' : '' %>">Nossa Meta</a>
+        <% if (secoes.sorteio) { %>
         <a href="/sorteio" class="nav-link <%= page === 'raffle' ? 'active' : '' %>">Sorteio</a>
+        <% } %>
       </nav>
 
       <!-- Actions Desktop -->
       <div class="nav-actions">
+        <% if (secoes.lista) { %>
         <a href="/presentes" class="btn btn-primary btn-sm">Ver presentes 🎁</a>
+        <% } %>
       </div>
 
       <!-- Mobile toggle -->
@@ -45,9 +51,15 @@
 <div class="mobile-nav" id="mobileNav">
   <a href="/" class="mobile-nav-link">🏠 Início</a>
   <a href="/nossa-historia" class="mobile-nav-link">💕 Nossa História</a>
+  <% if (secoes.lista) { %>
   <a href="/presentes" class="mobile-nav-link">🎁 Lista de Presentes</a>
+  <% } %>
   <a href="/meta" class="mobile-nav-link">🎯 Nossa Meta</a>
+  <% if (secoes.sorteio) { %>
   <a href="/sorteio" class="mobile-nav-link">🎰 Sorteio</a>
+  <% } %>
+  <% if (secoes.lista) { %>
   <div class="mobile-nav-divider"></div>
   <a href="/presentes" class="btn btn-primary btn-full">Ver lista completa 🎁</a>
+  <% } %>
 </div>

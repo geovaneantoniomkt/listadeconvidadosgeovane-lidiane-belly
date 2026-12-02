@@ -7,6 +7,12 @@ const path = require('path');
 const router = express.Router();
 const db = require('../database/db');
 const { uploadReceipt } = require('../middleware/upload');
+const secoes = require('../config/secoes');
+
+// Seção arquivada (src/config/secoes.js): o endereço leva ao início
+const seAtiva = (ativa) => (req, res, next) => (ativa ? next() : res.redirect('/'));
+router.use('/presentes', seAtiva(secoes.lista));
+router.use(['/sorteio', '/api/raffle-numbers'], seAtiva(secoes.sorteio));
 
 // Fotos e vídeos da obra para o carrossel da home: arquivos AAAA-MM em
 // public/images/obra, do mais recente para o mais antigo. Para incluir um mês,
