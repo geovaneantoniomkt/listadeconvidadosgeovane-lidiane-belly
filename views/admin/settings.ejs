@@ -53,22 +53,27 @@
           </div>
         </div>
 
-        <!-- Mercado Pago -->
+        <!-- Pix -->
         <div class="admin-section">
           <div class="admin-section-header">
-            <h2 class="admin-section-title">💳 Mercado Pago</h2>
+            <h2 class="admin-section-title">💝 Pix</h2>
           </div>
           <div class="admin-section-body">
-            <div class="alert alert-info" style="margin-bottom: var(--space-5);">
-              ℹ️ Configure suas credenciais no arquivo <code>.env</code>. O link de pagamento abaixo é usado nos botões do site.
-              Crie em: <strong>mercadopago.com.br → Ferramentas → Link de pagamento</strong>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Link de contribuição (Mercado Pago)</label>
-              <input type="url" name="mercadopago_link" class="form-control"
-                     value="<%= settings.mercadopago_link || '' %>"
-                     placeholder="https://mpago.la/SEU_LINK">
-              <p class="form-hint">Link de pagamento ou doação do Mercado Pago. Aparece nos botões "Contribuir" do site.</p>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Chave Pix</label>
+                <input type="text" name="pix_key" class="form-control"
+                       value="<%= settings.pix_key || '' %>"
+                       placeholder="Celular, e-mail ou chave aleatória" autocomplete="off">
+                <p class="form-hint">Aparece para qualquer pessoa que for contribuir. Evite usar o CPF: prefira e-mail, celular ou chave aleatória.</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nome do titular da conta</label>
+                <input type="text" name="pix_name" class="form-control"
+                       value="<%= settings.pix_name || '' %>"
+                       placeholder="Como aparece no banco" autocomplete="off">
+                <p class="form-hint">Ajuda a pessoa a conferir se está mandando para a conta certa.</p>
+              </div>
             </div>
           </div>
         </div>

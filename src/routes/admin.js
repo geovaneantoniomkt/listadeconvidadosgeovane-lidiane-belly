@@ -367,9 +367,11 @@ router.get('/configuracoes', requireAuth, async (req, res) => {
 
 router.post('/configuracoes', requireAuth, async (req, res) => {
   try {
-    const { meta_total, mercadopago_link, whatsapp_number, raffle_price_per_number, popup_enabled, goal_calculation } = req.body;
+    const { meta_total, pix_key, pix_name, whatsapp_number, raffle_price_per_number, popup_enabled, goal_calculation } = req.body;
     const updates = {
-      meta_total, mercadopago_link, whatsapp_number,
+      meta_total, whatsapp_number,
+      pix_key:  pix_key?.trim(),
+      pix_name: pix_name?.trim(),
       raffle_price_per_number,
       popup_enabled:    popup_enabled ? '1' : '0',
       goal_calculation

@@ -46,7 +46,6 @@ app.use(flash());
 
 // Variáveis globais para as views
 app.use((req, res, next) => {
-  res.locals.flash = req.flash();
   res.locals.isAdmin = req.session?.admin || false;
   res.locals.siteUrl = process.env.SITE_URL || `http://localhost:${PORT}`;
   res.locals.secoes = secoes;

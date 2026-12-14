@@ -61,17 +61,10 @@ ADMIN_PASSWORD=casa2024
 
 ---
 
-## 💳 Configurar Mercado Pago
+## 💝 Configurar o Pix
 
-1. Acesse [mercadopago.com.br/developers/panel](https://www.mercadopago.com.br/developers/panel)
-2. Crie um link de pagamento em **Ferramentas → Link de pagamento**
-3. Copie o link e coloque no `.env`:
-
-```env
-MERCADOPAGO_LINK_CONTRIBUICAO=https://mpago.la/SEU_LINK_AQUI
-```
-
-4. Ou configure diretamente no painel admin em **Configurações → Mercado Pago**
+No painel admin, em **Configurações → Pix**, preencha a chave e o nome do titular.
+A chave aparece na página de pagamento, com um botão para copiar.
 
 ---
 
@@ -142,7 +135,7 @@ MERCADOPAGO_LINK_CONTRIBUICAO=https://mpago.la/SEU_LINK_AQUI
 
 ## 🗺️ Sugestões de Evolução Futura
 
-1. **Integração real Mercado Pago** — webhooks para confirmação automática de pagamentos
+1. **Confirmação automática do Pix** — hoje cada contribuição é confirmada à mão no admin
 2. **E-mails automáticos** — agradecimento ao contribuinte, confirmação ao admin
 3. **Galeria de fotos** — carousel nas páginas de produto
 4. **Autenticação de contribuinte** — área para ver histórico de contribuições

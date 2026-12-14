@@ -99,6 +99,30 @@
     setTimeout(() => toast.remove(), duration);
   };
 
+  // ─── COPIAR (botão com data-copiar="#elemento") ──
+  async function copiarTexto(el) {
+    try {
+      await navigator.clipboard.writeText(el.textContent.trim());
+      return true;
+    } catch {
+      // Navegador sem acesso à área de transferência: seleciona e copia do jeito
+      // antigo. Se nem isso der, o texto fica selecionado para a pessoa copiar.
+      window.getSelection().selectAllChildren(el);
+      return document.execCommand('copy');
+    }
+  }
+
+  document.querySelectorAll('[data-copiar]').forEach(btn => {
+    const rotulo = btn.innerHTML;
+    let volta;
+    btn.addEventListener('click', async () => {
+      const copiou = await copiarTexto(document.querySelector(btn.dataset.copiar));
+      btn.textContent = copiou ? '✅ Chave copiada!' : '👆 Segure na chave para copiar';
+      clearTimeout(volta);
+      volta = setTimeout(() => { btn.innerHTML = rotulo; }, 3000);
+    });
+  });
+
   // ─── FLASH MESSAGES → TOASTS ─────────────────
   // Converte alerts existentes em toasts automaticamente
   document.querySelectorAll('.alert').forEach(alert => {

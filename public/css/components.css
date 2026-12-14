@@ -755,6 +755,42 @@ tbody tr:hover td { background: var(--color-bg-warm); }
 }
 
 /* ════════════════════════════════════════════════
+   CHAVE PIX
+   ════════════════════════════════════════════════ */
+.pix-box {
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+.pix-label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+.pix-key {
+  background: var(--color-bg-warm);
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.pix-name {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-3);
+}
+.pix-box .btn { margin-top: var(--space-5); }
+.pix-hint {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-top: var(--space-3);
+}
+
+/* ════════════════════════════════════════════════
    RESPONSIVIDADE DE COMPONENTES
    ════════════════════════════════════════════════ */
 @media (max-width: 768px) {

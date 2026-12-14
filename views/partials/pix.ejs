@@ -1,0 +1,12 @@
+<%# Chave Pix para copiar (chave e titular vêm de Admin → Configurações) %>
+<div class="card fade-in pix-box">
+  <div class="pix-label">Nossa chave Pix</div>
+  <div class="pix-key" id="pixKey"><%= settings.pix_key %></div>
+  <% if (settings.pix_name) { %>
+    <div class="pix-name">em nome de <strong><%= settings.pix_name %></strong></div>
+  <% } %>
+  <button type="button" class="btn btn-secondary btn-full btn-lg" data-copiar="#pixKey">
+    📋 Copiar chave Pix
+  </button>
+  <p class="pix-hint">Depois é só colar no app do seu banco e colocar o valor que quiser.</p>
+</div>
